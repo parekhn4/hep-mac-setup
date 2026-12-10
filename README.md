@@ -9,8 +9,11 @@ This tutorial takes you from a fresh Mac to your first particle-physics analysis
 
 Time: about 1.5 hours, most of it waiting for compilation. Disk space: about 10 GB.
 
-**Requirements:** a Mac with macOS 15 or newer (Apple silicon or Intel) and an administrator password.
-Linux and Windows are not covered yet.
+**Requirements:** a Mac with Apple silicon (M1 or later; `uname -m` prints `arm64`) running macOS 15 or newer, and an
+administrator password. Check with `sw_vers -productVersion`. On macOS 14 or older, update macOS first (System Settings →
+General → Software Update): Homebrew only provides ready-built packages for current macOS versions, and on older ones it
+tries to compile everything (including LLVM and Rust) from source, which takes many hours and often fails.
+Intel Macs, Linux and Windows are not covered yet.
 
 All commands are typed in the **Terminal** app. Lines starting with `#` are comments.
 
@@ -185,7 +188,7 @@ background photons less so.
 | `Library not loaded: ... libHepMC3 ...` when Sherpa starts | HepMC3 and Rivet versions do not match (usually after `brew upgrade`). Rerun the install script; it repairs this. Avoid upgrading `hepmc3` or `rivet` on their own. |
 | ROOT crashes when opening or writing a file | Command Line Tools older than macOS: update them (section 1). |
 | `ensurepip ... returned non-zero exit status 1` when making a venv | Homebrew's Python on some macOS versions: use `/usr/bin/python3 -m venv` (section 4). |
-| `brew install root` compiles for hours | No ready-built ROOT for your macOS version: update macOS. |
+| `Homebrew no longer builds bottles for this configuration` or `brew install root` compiles for hours | Your macOS is too old (14 or earlier) or the Mac has an Intel chip. Stop it (Ctrl-C), update macOS to 15 or newer, update the Command Line Tools (section 1), and run the command again. |
 | Sherpa seems stuck at "Calculating xs" for a new card | Integration can take long for processes with many jets; check `run.log` is still growing. A cut the simplest process can never pass also makes it hang. |
 
 ## What is in this repository
